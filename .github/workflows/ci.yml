@@ -1,6 +1,10 @@
 name: CI - Build and Test
 
 on:
+  # Lets "Test and Build" be a required check: a merge queue waits for it on
+  # the merge group before landing a PR. Added by FFC-Cloudflare-Automation
+  # workflow 756 ahead of requiring the check in the org-wide ruleset.
+  merge_group:
   # PR gate only — pushes to main are handled by deploy.yml's inline
   # test job (see #100). Keeping CI here gives the merge queue a stable
   # required-check name ("Test and Build") without coupling deploy
