@@ -156,7 +156,7 @@ const Footer: React.FC = () => {
       {/* Bottom Bar */}
       <div className="mt-12 py-6 px-4 border-t border-gray-800 text-center text-[18px] font-[500] w-full">
         <p>
-          © {currentYear} Mitchell County Historical Society. All Rights Reserved. | A project of{' '}
+          © {currentYear} Mitchell County Historical Society. All Rights Reserved. | Supported by{' '}
           <a
             href="https://freeforcharity.org"
             target="_blank"
