@@ -6,6 +6,7 @@ export type Program = {
   location?: string
   description: string
   videoSlug?: string
+  videoUrl?: string
 }
 
 export type ProgramYear = {
@@ -40,6 +41,7 @@ export const programYears: ProgramYear[] = [
         location: 'Mitchell Senior Citizens Center, Ledger, North Carolina',
         description:
           "A look at the history, geology, production, and modern uses of feldspar, quartz, mica, and other mineral resources from one of the world's most significant mineral-producing regions, including the exceptional purity of Spruce Pine quartz and its importance to semiconductors.",
+        videoUrl: 'https://www.youtube.com/watch?v=uBmItj-sWDQ&t=2172s',
       },
       {
         title: 'Six Women. Six Voices. Stories History Left Unfinished',
