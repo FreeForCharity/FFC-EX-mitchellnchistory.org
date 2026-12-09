@@ -108,33 +108,38 @@ export default function ProgramsPage() {
                 </div>
 
                 <ul className="mt-6 divide-y divide-gray-200">
-                  {year.programs.map((program) => (
-                    <li key={`${year.year}-${program.title}`} className="py-6 first:pt-0">
-                      <div className="flex flex-wrap gap-2 text-sm font-semibold text-accent">
-                        {program.dateLabel && <span>{program.dateLabel}</span>}
-                      </div>
-                      <h3 className="mt-2 font-serif-display text-xl font-bold text-primary">
-                        {program.title}
-                      </h3>
-                      {program.presenter && (
-                        <p className="mt-2 font-semibold text-gray-800">{program.presenter}</p>
-                      )}
-                      {program.location && (
-                        <p className="mt-1 text-sm text-gray-600">{program.location}</p>
-                      )}
-                      <p className="mt-4 flex-1 leading-relaxed text-gray-700">
-                        {program.description}
-                      </p>
-                      {program.videoSlug && (
-                        <Link
-                          href={recordingPath(program.videoSlug)}
-                          className="mt-4 inline-flex items-center gap-2 font-semibold text-primary hover:underline"
-                        >
-                          Watch Recording →
-                        </Link>
-                      )}
-                    </li>
-                  ))}
+                  {year.programs.map((program) => {
+                    const videoHref =
+                      program.videoUrl ?? (program.videoSlug && recordingPath(program.videoSlug))
+
+                    return (
+                      <li key={`${year.year}-${program.title}`} className="py-6 first:pt-0">
+                        <div className="flex flex-wrap gap-2 text-sm font-semibold text-accent">
+                          {program.dateLabel && <span>{program.dateLabel}</span>}
+                        </div>
+                        <h3 className="mt-2 font-serif-display text-xl font-bold text-primary">
+                          {program.title}
+                        </h3>
+                        {program.presenter && (
+                          <p className="mt-2 font-semibold text-gray-800">{program.presenter}</p>
+                        )}
+                        {program.location && (
+                          <p className="mt-1 text-sm text-gray-600">{program.location}</p>
+                        )}
+                        <p className="mt-4 flex-1 leading-relaxed text-gray-700">
+                          {program.description}
+                        </p>
+                        {videoHref && (
+                          <Link
+                            href={videoHref}
+                            className="mt-4 inline-flex items-center gap-2 font-semibold text-primary hover:underline"
+                          >
+                            Watch Recording →
+                          </Link>
+                        )}
+                      </li>
+                    )
+                  })}
                 </ul>
               </section>
             ))}
