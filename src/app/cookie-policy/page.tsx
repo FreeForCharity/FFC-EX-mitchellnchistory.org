@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Cookie Policy | Free For Charity',
-  description: 'Cookie Policy for Free For Charity website',
+  title: 'Cookie Policy | Mitchell County Historical Society',
+  description: 'Cookie Policy for Mitchell County Historical Society website',
   alternates: { canonical: '/cookie-policy/' },
 }
 
